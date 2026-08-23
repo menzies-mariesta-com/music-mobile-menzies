@@ -43,7 +43,7 @@
 
 <AppPage>
 	{#snippet bar()}
-		<AppBar title="Queue" subtitle={$player.queue.length ? `${$player.queue.length} in queue` : 'Nothing queued'}>
+		<AppBar title="Queue">
 			{#if $player.queue.length}
 				<button
 					type="button"

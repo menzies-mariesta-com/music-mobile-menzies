@@ -17,24 +17,23 @@
 
 <AppPage>
 	{#snippet bar()}
-		<AppBar title="Library">
-			{#snippet below()}
-				<nav class="flex gap-1 overflow-x-auto pb-0.5" aria-label="Library sections">
-					{#each tabs as tab (tab.href)}
-						{@const on = $page.url.pathname === tab.href}
-						<a
-							href={tab.href}
-							class="btn btn-sm min-h-10 shrink-0 cursor-pointer shadow-none {on
-								? 'btn-primary'
-								: 'btn-ghost'}"
-							aria-current={on ? 'page' : undefined}
-						>
-							{tab.label}
-						</a>
-					{/each}
-				</nav>
-			{/snippet}
-		</AppBar>
+		<AppBar title="Library" />
+	{/snippet}
+	{#snippet subheader()}
+		<nav class="flex w-full min-w-0 gap-1 overflow-x-auto pb-1" aria-label="Library sections">
+			{#each tabs as tab (tab.href)}
+				{@const on = $page.url.pathname === tab.href}
+				<a
+					href={tab.href}
+					class="btn btn-sm min-h-10 shrink-0 cursor-pointer shadow-none {on
+						? 'btn-primary'
+						: 'btn-ghost'}"
+					aria-current={on ? 'page' : undefined}
+				>
+					{tab.label}
+				</a>
+			{/each}
+		</nav>
 	{/snippet}
 	{@render children()}
 </AppPage>
