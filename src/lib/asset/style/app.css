@@ -158,6 +158,16 @@
 	max-width: none;
 }
 
+.eq-bands-scroll {
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+}
+
+.eq-band-slider.range-vertical {
+	height: 9rem;
+	max-width: none;
+}
+
 .app-shell-main {
 	padding-top: var(--app-top-pad);
 	padding-right: calc(var(--app-inline-pad) + var(--safe-right));
@@ -166,7 +176,39 @@
 	padding-bottom: 0.75rem;
 }
 
-/* AppPage: header stays fixed; only .app-page-scroll moves */
+/*
+ * AppPage: header stays fixed; only .app-page-scroll moves.
+ * Do not clip .app-page horizontally: .app-bar full-bleed extends via negative margins.
+ */
+.app-page-header {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	overflow: visible;
+}
+
+/*
+ * Subheader row (e.g. library tabs) stays fixed with header and must not clip active tab affordances.
+ */
+.app-page-subheader {
+	box-sizing: border-box;
+	flex-shrink: 0;
+	overflow: visible;
+	width: calc(100% + (2 * var(--app-inline-pad)) + var(--safe-left) + var(--safe-right));
+	max-width: none;
+	margin-top: 0;
+	margin-bottom: 0.5rem;
+	margin-left: calc(-1 * (var(--app-inline-pad) + var(--safe-left)));
+	margin-right: calc(-1 * (var(--app-inline-pad) + var(--safe-right)));
+	padding-left: calc(var(--app-inline-pad) + var(--safe-left));
+	padding-right: calc(var(--app-inline-pad) + var(--safe-right));
+}
+
+/* AppBar mb-3 is for pages without a subheader; gap on .app-page-header handles bar-to-tabs spacing. */
+.app-bar:has(+ .app-page-subheader) {
+	margin-bottom: 0;
+}
+
 .app-page-scroll {
 	-webkit-overflow-scrolling: touch;
 }
@@ -177,7 +219,7 @@
 }
 
 /*
- * AppBar sits inside padded .app-shell-main. daisyUI .navbar uses width:100%, so
+ * AppBar sits inside padded .app-shell-main (via AppPage). daisyUI .navbar uses width:100%, so
  * negative margins alone only shift the bar and leave a gap on the trailing edge.
  * Grow width by both insets so the chrome background is wall-to-wall; title/actions
  * keep the same inset via padding.

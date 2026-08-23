@@ -27,7 +27,7 @@
 
 <AppPage>
 	{#snippet bar()}
-		<AppBar title={APP_DISPLAY_NAME} subtitle="Your local library. Offline first.">
+		<AppBar title="Home">
 			<div class="tooltip tooltip-primary tooltip-right" data-tip="Queue">
 				<a
 					href="/queue"
