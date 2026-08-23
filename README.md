@@ -40,3 +40,7 @@ Pick a music folder in Settings. On web, directory file picker indexes tags via 
 - Android: `foregroundServiceType=mediaPlayback`
 - iOS: `UIBackgroundModes` audio
 - Prefer SAF / security-scoped bookmarks (no broad all-files access)
+
+## License
+
+Copyright (C) 2026 Mariesta. Licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
