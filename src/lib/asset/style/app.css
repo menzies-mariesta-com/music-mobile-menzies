@@ -1,0 +1,217 @@
+/*
+ * Menzies Music: Wash UI pigments + Tailwind 4 + daisyUI (themes owned by Wash).
+ */
+@import '@menzies-mariesta-com/menzies-design-wash-ui/styles.css';
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+	themes: false;
+}
+
+:root {
+	--font-sans:
+		ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+		'Noto Color Emoji';
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+		monospace;
+	--default-font-family: var(--font-sans);
+	--app-nav-h: 4.25rem;
+	--app-mini-h: 4.5rem;
+	/* env() on iOS; --safe-top-min from StatusBar.getInfo() when Android env is 0 */
+	--safe-top-min: 0px;
+	--safe-top: max(env(safe-area-inset-top, 0px), var(--safe-top-min));
+	--safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+	/*
+	 * Bottom: Capacitor may inject --safe-area-inset-bottom; env() for iOS / WebView 140+.
+	 * Android immersive nav (native-chrome) overrides --safe-bottom to 0px on <html>
+	 * so BottomNav sits flush while the system bar is hidden.
+	 */
+	--safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+	--safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+	/* Top safe area lives on AppBar; main only needs a tiny gap when no bar */
+	--app-top-pad: 0px;
+	/* Shared horizontal inset: content pads; AppBar bleeds to cancel it */
+	--app-inline-pad: 0.75rem;
+}
+
+.page-wash {
+	background-color: var(--color-base-100);
+	background-image:
+		radial-gradient(
+			ellipse 90% 55% at 8% -8%,
+			color-mix(in oklab, var(--wash-a) 62%, transparent),
+			transparent 60%
+		),
+		radial-gradient(
+			ellipse 75% 50% at 92% 0%,
+			color-mix(in oklab, var(--wash-b) 58%, transparent),
+			transparent 55%
+		),
+		radial-gradient(
+			ellipse 70% 45% at 50% 20%,
+			color-mix(in oklab, var(--wash-c) 32%, transparent),
+			transparent 58%
+		),
+		radial-gradient(
+			ellipse 55% 40% at 15% 55%,
+			color-mix(in oklab, var(--wash-b) 28%, transparent),
+			transparent 62%
+		),
+		radial-gradient(
+			ellipse 60% 42% at 85% 65%,
+			color-mix(in oklab, var(--wash-a) 30%, transparent),
+			transparent 60%
+		),
+		radial-gradient(
+			ellipse 80% 50% at 40% 110%,
+			color-mix(in oklab, var(--wash-c) 48%, transparent),
+			transparent 55%
+		),
+		radial-gradient(
+			circle 28vmin at 70% 35%,
+			color-mix(in oklab, var(--wash-a) 22%, transparent),
+			transparent 70%
+		),
+		radial-gradient(
+			circle 22vmin at 25% 75%,
+			color-mix(in oklab, var(--wash-b) 20%, transparent),
+			transparent 72%
+		);
+	min-height: 100dvh;
+	isolation: isolate;
+}
+
+.paper-grain::before {
+	content: '';
+	pointer-events: none;
+	position: fixed;
+	inset: 0;
+	opacity: 0.055;
+	z-index: 5;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wash-panel {
+	border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+	background: color-mix(in oklab, var(--color-base-100) 72%, transparent);
+	backdrop-filter: blur(12px);
+	border-radius: 1rem;
+	box-shadow: 0 0 0 1px color-mix(in oklab, var(--wash-a) 8%, transparent);
+}
+
+.now-playing-art {
+	box-shadow:
+		0 20px 50px color-mix(in oklab, var(--wash-a) 35%, transparent),
+		0 0 0 1px color-mix(in oklab, var(--color-base-content) 8%, transparent);
+}
+
+/* Size art to the pane: largest square that fits (portrait half or wide column). */
+.now-playing-art-pane {
+	container-type: size;
+}
+
+.now-playing-art-pane .now-playing-art.is-fill {
+	width: min(100cqw, 100cqh);
+	height: min(100cqw, 100cqh);
+	max-width: 100%;
+	max-height: 100%;
+}
+
+/*
+ * Phone landscape (short height) gets the same 2-column stage as md+.
+ * Avoid bare `landscape:` so a narrow desktop window stays single-column.
+ * Both panes share height; art fills its column, controls distribute vertically.
+ */
+@media (orientation: landscape) and (max-height: 560px) {
+	.now-playing-stage {
+		flex-direction: row;
+		align-items: stretch;
+		gap: 1.5rem;
+	}
+
+	.now-playing-stage > .now-playing-art-pane {
+		flex: 1 1 0;
+		min-height: 0;
+		max-width: min(42%, 16rem);
+	}
+
+	.now-playing-stage > .now-playing-controls-pane {
+		flex: 1 1 0;
+		min-width: 0;
+		min-height: 0;
+		justify-content: space-evenly;
+		gap: 0.25rem;
+	}
+
+	.now-playing-stage .now-playing-art.is-fill {
+		width: min(100cqw, 100cqh);
+		height: min(100cqw, 100cqh);
+		max-width: 100%;
+		max-height: 100%;
+	}
+}
+
+/* daisyUI range defaults to a capped max-width; now-playing seek must be full bleed */
+.now-playing-seek.range {
+	width: 100%;
+	max-width: none;
+}
+
+.app-shell-main {
+	padding-top: var(--app-top-pad);
+	padding-right: calc(var(--app-inline-pad) + var(--safe-right));
+	padding-left: calc(var(--app-inline-pad) + var(--safe-left));
+	/* Bottom chrome (mini player + nav + safe-bottom) lives in flex shrink-0 */
+	padding-bottom: 0.75rem;
+}
+
+/* AppPage: header stays fixed; only .app-page-scroll moves */
+.app-page-scroll {
+	-webkit-overflow-scrolling: touch;
+}
+
+/* Now playing: content abuts BottomNav; no breathing strip above the dock */
+.app-shell-main.is-now-playing {
+	padding-bottom: 0;
+}
+
+/*
+ * AppBar sits inside padded .app-shell-main. daisyUI .navbar uses width:100%, so
+ * negative margins alone only shift the bar and leave a gap on the trailing edge.
+ * Grow width by both insets so the chrome background is wall-to-wall; title/actions
+ * keep the same inset via padding.
+ */
+.app-bar {
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: calc(100% + (2 * var(--app-inline-pad)) + var(--safe-left) + var(--safe-right));
+	max-width: none;
+	margin-left: calc(-1 * (var(--app-inline-pad) + var(--safe-left)));
+	margin-right: calc(-1 * (var(--app-inline-pad) + var(--safe-right)));
+	/*
+	 * Floor top inset so titles stay below the Android status bar when
+	 * env(safe-area-inset-top) and --safe-top-min are both still 0 on first paint.
+	 * iOS notches use the larger env()/--safe-top value via max().
+	 */
+	padding-top: calc(max(var(--safe-top), 1.25rem) + 0.5rem);
+	padding-bottom: 0.5rem;
+	padding-left: calc(var(--app-inline-pad) + var(--safe-left));
+	padding-right: calc(var(--app-inline-pad) + var(--safe-right));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
